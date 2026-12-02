@@ -95,6 +95,8 @@ Dispatch once, when work on major N+1 starts and `main` still holds major N. The
 
 From here, `main` can never publish to `latest`: pre-release mode forces the `rc` dist-tag, so every merged release PR ships a `(N+1).0.0-rc.n` for downstream repos to develop against. Meanwhile `N.x` keeps publishing stable releases to `latest` as usual; [port](#porting-changes-between-majors) them across.
 
+Because `latest` keeps pointing at major N, anything installing Codama packages without a version would get the previous major. The Codama CLI accounts for this: when it installs packages on the user's behalf, it appends its own pre-release tag to Codama packages, e.g. `@codama/upgrade@rc` from `@codama/cli@2.0.0-rc.1`, and installs them untagged once it is stable. No change is needed at cut or promote time, but keep that behaviour in mind when changing the tag names above.
+
 ### 2. Candidacy
 
 The window between cut and promote. Release candidates ship freely as changesets land, until the maintainers **declare a candidate** — the formal signal that validation can start. The declaration lives on the **announcement thread** opened at cut time (one thread per wave, never one per repo), using the template embedded in the thread body as a hidden comment:
