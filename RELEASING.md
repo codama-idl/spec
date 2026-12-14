@@ -102,12 +102,13 @@ Because `latest` keeps pointing at major N during the candidacy, anything instal
 The window between cut and promote. Release candidates ship freely as changesets land, until the maintainers **declare a candidate** — the formal signal that validation can start. The declaration lives on the **announcement thread** opened at cut time (one thread per wave, never one per repo), using the template embedded in the thread body as a hidden comment:
 
 - **edit the post** to prepend the declaration — the exact **candidate set** (a matrix of repos and versions for a [release-train](#the-release-train) wave, e.g. spec `2.0.0-rc.8`, codama `2.0.0-rc.5`, renderers-rust `4.0.0-rc.2`; a single version for an independent major) plus the **earliest promote date** (default: six weeks out) — so late arrivals see the current state first;
+- **refresh the rest of the post**, i.e. its title and its "What happens next" list, so that nothing below the declaration reads as out of date;
 - **post the same block as a comment**, because only comments notify subscribers (body = state, comment = event);
 - update the tracking issue's dates table.
 
 Before declaring, every repository in the candidate set documents its new major in its `MIGRATION.md`: one `## From N.x to (N+1).0` section per major, newest first, covering what users must change. In a [release-train](#the-release-train) wave, the spec's own `MIGRATION.md` summarises the IDL changes and links to each repository's guide, and the declaration links to it.
 
-From declaration until promote, the branch is **frozen except for fixes**: new features wait and become (N+1).1.0 minors after promote. A fix that turns out to be breaking ships as a new rc and re-declares the candidate; whether the clock restarts is a judgement call recorded on the tracking issue. Integrators (explorers, wallets, indexers) validate against the candidate and report on the announcement thread, feeding the adoption checklist that gates the promote.
+From declaration until promote, the branch is **frozen except for fixes**: new features wait and become (N+1).1.0 minors after promote. A fix that turns out to be breaking ships as a new rc and re-declares the candidate; whether the clock restarts is a judgement call recorded on the tracking issue. Integrators (explorers, wallets, indexers) validate against the candidate and report on the announcement thread, feeding the adoption checklist that informs the promote date.
 
 ### 3. Promote
 
@@ -122,7 +123,7 @@ Then the humans finish:
 - check that the repository's `MIGRATION.md` covers the new major before merging the release PR; this applies to [fast-track majors](#fast-track-majors) too, which skip the candidacy and its declaration;
 - review and merge the resulting release PR: the stable `(N+1).0.0` publishes and **takes `latest` at publish time** — no dist-tag surgery, and the landmark version itself owns the tag;
 - audit `git log --oneline main..N.x` for unported commits: each must be forward-ported or recorded as deliberately dropped in the tracking issue (the new major ships as a superset of the old one's final state);
-- announce on the Discussions thread, and close the tracking issue.
+- announce on the Discussions thread with a comment, refresh the title and body of its post as at declaration, and close the tracking issue.
 
 ### Fast-track majors
 
@@ -178,7 +179,7 @@ Each major transition gets one tracking issue in the repo that drives it (the sp
 
 - the cut/candidacy/promote checklists, ticked as they complete across repos;
 - a link to the announcement thread, where the candidate declaration lives once made;
-- an **ecosystem adoption checklist**: the known downstream integrators and their validation status, which gates the promote;
+- an **ecosystem adoption checklist**: the known downstream integrators and their validation status, which informs the promote date: there is no fixed quorum, the maintainers judge when the ecosystem is ready;
 - a checklist of the repositories whose `MIGRATION.md` covers the new major;
 - dates: cut, first rc, declaration, promote.
 
