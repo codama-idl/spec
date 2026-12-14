@@ -105,6 +105,8 @@ The window between cut and promote. Release candidates ship freely as changesets
 - **post the same block as a comment**, because only comments notify subscribers (body = state, comment = event);
 - update the tracking issue's dates table.
 
+Before declaring, every repository in the candidate set documents its new major in its `MIGRATION.md`: one `## From N.x to (N+1).0` section per major, newest first, covering what users must change. In a [release-train](#the-release-train) wave, the spec's own `MIGRATION.md` summarises the IDL changes and links to each repository's guide, and the declaration links to it.
+
 From declaration until promote, the branch is **frozen except for fixes**: new features wait and become (N+1).1.0 minors after promote. A fix that turns out to be breaking ships as a new rc and re-declares the candidate; whether the clock restarts is a judgement call recorded on the tracking issue. Integrators (explorers, wallets, indexers) validate against the candidate and report on the announcement thread, feeding the adoption checklist that gates the promote.
 
 ### 3. Promote
@@ -176,6 +178,7 @@ Each major transition gets one tracking issue in the repo that drives it (the sp
 - the cut/candidacy/promote checklists, ticked as they complete across repos;
 - a link to the announcement thread, where the candidate declaration lives once made;
 - an **ecosystem adoption checklist**: the known downstream integrators and their validation status, which gates the promote;
+- a checklist of the repositories whose `MIGRATION.md` covers the new major;
 - dates: cut, first rc, declaration, promote.
 
 ## Automation
