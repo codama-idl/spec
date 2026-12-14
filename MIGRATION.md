@@ -11,7 +11,7 @@ Codama spec v2 is a new major version of the IDL standard. It keeps identifiers 
 }
 ```
 
-Either way, your IDL ends up declaring a 2.x `version` on its `rootNode`. Codama tooling checks this version and rejects IDLs whose major doesn't match its own, which is why the upgrade step matters.
+Either way, your IDL ends up declaring a 2.x `version` on its `rootNode`. Codama tooling checks this version and rejects IDLs whose major doesn't match its own, which is why the upgrade step matters. Note that `codama run` won't upgrade your IDL by itself, so pick one of the two options above. In scripts, call `upgrade` or `upgradeFromJson` from `@codama/upgrade` before using the IDL.
 
 ### Where to start
 
@@ -345,7 +345,7 @@ The `${data…}` and `${accounts…}` placeholders of `instructionDisplayNode.in
 
 #### `programNode.origin` is removed
 
-`programNode.origin` and the `programOrigin` enumeration are removed. Tools that need provenance metadata can attach it with a plugin instead.
+`programNode.origin` and the `programOrigin` enumeration are removed, and `@codama/upgrade` drops them. Tools that need provenance metadata can attach it with a plugin instead, as shown below.
 
 ```jsonc
 // 1.x

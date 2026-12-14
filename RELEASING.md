@@ -24,7 +24,7 @@ Horizontal lines are **git branches**; downward forks are **npm publishes**, wri
 
 Two invariants make this safe for the ecosystem:
 
-1. **The latest Codama tooling reads every IDL ever produced.** Older Codama IDL majors are upgraded at ingestion via [`@codama/upgrade`](https://github.com/codama-idl/codama/tree/main/packages/upgrade), and Anchor IDLs via [`@codama/nodes-from-anchor`](https://github.com/codama-idl/codama/tree/main/packages/nodes-from-anchor). Renderers only ever target the latest nodes.
+1. **The latest Codama tooling reads every IDL ever produced.** Older Codama IDL majors can be upgraded to the latest nodes via [`@codama/upgrade`](https://github.com/codama-idl/codama/tree/main/packages/upgrade), and Anchor IDLs via [`@codama/nodes-from-anchor`](https://github.com/codama-idl/codama/tree/main/packages/nodes-from-anchor). Renderers only ever target the latest nodes.
 2. **`latest` on npm never moves until the ecosystem has had time to adjust.** A new major lives as release candidates until a specific candidate is declared and validated by integrators; only the promote publishes a stable version, and `latest` moves with that publish.
 
 Major numbers are **per-repo and independent**: `@codama/renderers-rust` v4 may well consume `@codama/spec` v2. The process below is version-agnostic; only the ordering across repos is coordinated (see [the release train](#the-release-train)).
@@ -119,6 +119,7 @@ Dispatch once the candidacy is complete. The workflow, in order:
 
 Then the humans finish:
 
+- check that the repository's `MIGRATION.md` covers the new major before merging the release PR; this applies to [fast-track majors](#fast-track-majors) too, which skip the candidacy and its declaration;
 - review and merge the resulting release PR: the stable `(N+1).0.0` publishes and **takes `latest` at publish time** — no dist-tag surgery, and the landmark version itself owns the tag;
 - audit `git log --oneline main..N.x` for unported commits: each must be forward-ported or recorded as deliberately dropped in the tracking issue (the new major ships as a superset of the old one's final state);
 - announce on the Discussions thread, and close the tracking issue.
