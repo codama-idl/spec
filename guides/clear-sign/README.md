@@ -17,6 +17,7 @@ A consumer can then read the display nodes from the IDL of a program and explain
 | ------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | A program written without Anchor, e.g. with `solana-program` or Pinocchio | [Annotate a Solana program with Codama attributes](codama-macros/README.md) |
 | A Codama IDL written by hand in JavaScript                                | [Build a Codama IDL by hand with display nodes](manual/README.md)           |
+| An Anchor program, with the IDL that Anchor generates                     | [Add display info to an Anchor IDL](anchor/README.md)                       |
 | A wallet or an explorer that shows an instruction in words                | [Show an instruction in words](get-display/README.md)                       |
 
 ## References

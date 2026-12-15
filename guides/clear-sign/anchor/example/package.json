@@ -1,0 +1,24 @@
+{
+    "private": true,
+    "scripts": {
+        "anchor-build": "cd program && anchor build",
+        "idl": "codama run idl",
+        "display": "node display.mjs"
+    },
+    "dependencies": {
+        "@codama/dynamic-instructions": "2.0.0-rc.2",
+        "@codama/nodes-from-anchor": "2.0.0-rc.2",
+        "@codama/renderers-core": "2.0.0-rc.1",
+        "codama": "2.0.0-rc.1"
+    },
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "onFail": "error"
+        }
+    },
+    "engines": {
+        "node": ">=22.12.0"
+    },
+    "packageManager": "pnpm@10.33.3"
+}
