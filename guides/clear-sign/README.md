@@ -13,9 +13,10 @@ A consumer can then read the display nodes from the IDL of a program and explain
 
 ## Pick a guide
 
-| Case                                                       | Guide                                                 |
-| ---------------------------------------------------------- | ----------------------------------------------------- |
-| A wallet or an explorer that shows an instruction in words | [Show an instruction in words](get-display/README.md) |
+| Case                                                                      | Guide                                                                       |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| A program written without Anchor, e.g. with `solana-program` or Pinocchio | [Annotate a Solana program with Codama attributes](codama-macros/README.md) |
+| A wallet or an explorer that shows an instruction in words                | [Show an instruction in words](get-display/README.md)                       |
 
 ## References
 
