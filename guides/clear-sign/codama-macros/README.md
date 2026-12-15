@@ -1,6 +1,6 @@
 # Annotate a Solana program with Codama attributes
 
-Use this guide for a Solana program written without Anchor, e.g. with [`solana-program`](https://github.com/anza-xyz/solana-sdk/tree/master/program) or [Pinocchio](https://github.com/anza-xyz/pinocchio).
+Use this guide for a Solana program written without Anchor, e.g. with [`solana-program`](https://github.com/anza-xyz/solana-sdk/tree/master/program) or [Pinocchio](https://github.com/anza-xyz/pinocchio). For an Anchor program, see [Add display info to an Anchor IDL](../anchor/README.md).
 
 [codama-rs](https://github.com/codama-idl/codama-rs) contains the `#[codama(...)]` attributes for annotating the instruction enum and the types, reading the program source code and generating a Codama IDL with display nodes.
 
