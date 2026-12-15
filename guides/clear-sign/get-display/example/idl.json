@@ -1,0 +1,162 @@
+{
+    "kind": "rootNode",
+    "standard": "codama",
+    "version": "2.0.0",
+    "program": {
+        "kind": "programNode",
+        "identifier": "payments",
+        "publicKey": "Pay1111111111111111111111111111111111111111",
+        "version": "0.0.0",
+        "instructions": [
+            {
+                "kind": "instructionNode",
+                "identifier": "transfer_tokens",
+                "optionalAccountStrategy": "programId",
+                "accounts": [
+                    {
+                        "kind": "instructionAccountNode",
+                        "identifier": "source",
+                        "isWritable": true,
+                        "isSigner": false,
+                        "isOptional": false,
+                        "display": { "kind": "instructionAccountDisplayNode", "label": "From" }
+                    },
+                    {
+                        "kind": "instructionAccountNode",
+                        "identifier": "destination",
+                        "isWritable": true,
+                        "isSigner": false,
+                        "isOptional": false,
+                        "display": { "kind": "instructionAccountDisplayNode", "label": "To" }
+                    },
+                    {
+                        "kind": "instructionAccountNode",
+                        "identifier": "mint",
+                        "isWritable": false,
+                        "isSigner": false,
+                        "isOptional": false,
+                        "accountLink": {
+                            "kind": "accountLinkNode",
+                            "identifier": "mint",
+                            "program": { "kind": "programLinkNode", "identifier": "token" }
+                        },
+                        "display": { "kind": "instructionAccountDisplayNode", "label": "Token", "skip": "whenInjected" }
+                    },
+                    {
+                        "kind": "instructionAccountNode",
+                        "identifier": "owner",
+                        "isWritable": false,
+                        "isSigner": true,
+                        "isOptional": false,
+                        "display": { "kind": "instructionAccountDisplayNode", "label": "Owner" }
+                    }
+                ],
+                "data": {
+                    "kind": "structTypeNode",
+                    "fields": [
+                        {
+                            "kind": "structFieldTypeNode",
+                            "identifier": "discriminator",
+                            "defaultValueStrategy": "omitted",
+                            "type": { "kind": "integerTypeNode", "format": "u8", "endian": "le" },
+                            "defaultValue": { "kind": "integerValueNode", "value": "2" },
+                            "display": { "kind": "structFieldDisplayNode", "skip": "always" }
+                        },
+                        {
+                            "kind": "structFieldTypeNode",
+                            "identifier": "amount",
+                            "type": {
+                                "kind": "integerTypeNode",
+                                "format": "u64",
+                                "endian": "le",
+                                "display": {
+                                    "kind": "amountNumberDisplayNode",
+                                    "decimals": { "kind": "injectedValueNode", "key": "decimals" },
+                                    "unit": { "kind": "injectedValueNode", "key": "mint" }
+                                }
+                            },
+                            "display": { "kind": "structFieldDisplayNode", "label": "Amount" }
+                        }
+                    ]
+                },
+                "discriminators": [{ "kind": "fieldDiscriminatorNode", "path": "discriminator", "offset": 0 }],
+                "provides": [
+                    {
+                        "kind": "providedNode",
+                        "identifier": "decimals",
+                        "node": { "kind": "accountDataValueNode", "account": "mint", "path": "decimals" }
+                    },
+                    {
+                        "kind": "providedNode",
+                        "identifier": "mint",
+                        "node": { "kind": "accountValueNode", "identifier": "mint" }
+                    }
+                ],
+                "display": {
+                    "kind": "instructionDisplayNode",
+                    "intent": "Transfer tokens",
+                    "interpolatedIntent": "Transfer ${data.amount} from ${accounts.source} to ${accounts.destination}"
+                }
+            }
+        ]
+    },
+    "additionalPrograms": [
+        {
+            "kind": "programNode",
+            "identifier": "token",
+            "publicKey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "version": "0.0.0",
+            "accounts": [
+                {
+                    "kind": "accountNode",
+                    "identifier": "mint",
+                    "size": 82,
+                    "data": {
+                        "kind": "structTypeNode",
+                        "fields": [
+                            {
+                                "kind": "structFieldTypeNode",
+                                "identifier": "mint_authority",
+                                "type": {
+                                    "kind": "optionTypeNode",
+                                    "fixed": true,
+                                    "item": { "kind": "publicKeyTypeNode" },
+                                    "prefix": { "kind": "integerTypeNode", "format": "u32", "endian": "le" }
+                                }
+                            },
+                            {
+                                "kind": "structFieldTypeNode",
+                                "identifier": "supply",
+                                "type": { "kind": "integerTypeNode", "format": "u64", "endian": "le" }
+                            },
+                            {
+                                "kind": "structFieldTypeNode",
+                                "identifier": "decimals",
+                                "type": { "kind": "integerTypeNode", "format": "u8", "endian": "le" }
+                            },
+                            {
+                                "kind": "structFieldTypeNode",
+                                "identifier": "is_initialized",
+                                "type": {
+                                    "kind": "booleanTypeNode",
+                                    "size": { "kind": "integerTypeNode", "format": "u8", "endian": "le" }
+                                }
+                            },
+                            {
+                                "kind": "structFieldTypeNode",
+                                "identifier": "freeze_authority",
+                                "type": {
+                                    "kind": "optionTypeNode",
+                                    "fixed": true,
+                                    "item": { "kind": "publicKeyTypeNode" },
+                                    "prefix": { "kind": "integerTypeNode", "format": "u32", "endian": "le" }
+                                }
+                            }
+                        ]
+                    },
+                    "discriminators": [{ "kind": "sizeDiscriminatorNode", "size": 82 }]
+                }
+            ]
+        }
+    ]
+}
