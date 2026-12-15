@@ -1,0 +1,10 @@
+[package]
+name = "payments"
+version = "0.1.0"
+edition = "2021"
+
+[package.metadata.solana]
+program-id = "Pay1111111111111111111111111111111111111111"
+
+[dependencies]
+codama = "=2.0.0-rc.0"

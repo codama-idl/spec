@@ -1,0 +1,2 @@
+# Fail the install when the Node.js version does not match "engines" in package.json
+engineStrict: true
