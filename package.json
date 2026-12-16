@@ -76,7 +76,7 @@
         "test:unit": "vitest run"
     },
     "devDependencies": {
-        "@changesets/changelog-github": "^1.0.0",
+        "@changesets/changelog-github": "^2.0.1",
         "@changesets/cli": "^3.0.0",
         "@codama/fragments": "^1.0.0",
         "@codama/release-tools": "github:codama-idl/release-tools#v1.3.1",
